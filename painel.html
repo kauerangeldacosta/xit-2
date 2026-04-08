@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel XIT FF - Aimbot Full</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: rgba(0, 0, 0, 0.9);
+      font-family: 'Press Start 2P', cursive;
+      color: #00ff00;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .panel {
+      background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+      border: 4px solid #00ff00;
+      border-radius: 10px;
+      width: 380px;
+      padding: 20px;
+      box-shadow: 0 0 30px #00ff00, inset 0 0 20px #00ff41;
+      position: relative;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .status {
+      text-align: center;
+      font-size: 12px;
+      color: #ffff00;
+      margin-bottom: 15px;
+    }
+
+    .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.05);
+      padding: 12px 15px;
+      margin: 8px 0;
+      border: 2px solid #00ff00;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    .option:hover {
+      background: rgba(0, 255, 0, 0.1);
+      transform: scale(1.02);
+    }
+
+    .toggle {
+      position: relative;
+      width: 50px;
+      height: 24px;
+      background: #333;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff0000;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: all 0.3s;
+    }
+
+    .toggle.on::after {
+      background: #00ff00;
+      left: 26px;
+    }
+
+    .label {
+      font-size: 13px;
+    }
+
+    .slider-container {
+      margin: 15px 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 10px;
+      margin-top: 20px;
+      color: #666;
+    }
+
+    .aimbot-full {
+      color: #ffff00;
+      font-size: 14px;
+      text-align: center;
+      margin: 10px 0;
+      text-shadow: 0 0 10px #ffff00;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="panel">
+    <div class="header">
+      <h1>PAINEL XIT FF</h1>
+      <p class="status">Aimbot Full • Online • v2026</p>
+    </div>
+
+    <div class="aimbot-full">🔥 AIMBOT FULL ATIVADO 🔥</div>
+
+    <div class="option">
+      <span class="label">Aimbot Puro (Gruda na Cabeça)</span>
+      <div class="toggle on" id="aimbot"></div>
+    </div>
+
+    <div class="option">
+      <span class="label">Headshot 100% (Neck + Head)</span>
+      <div class="toggle on" id="headshot"></div>
+    </div>
+
+    <div class="option">
+      <span class="label">ESP Box + Chams</span>
+      <div class="toggle on" id="esp"></div>
+    </div>
+
+    <div class="option">
+      <span class="label">No Recoil (Armas All)</span>
+      <div class="toggle on" id="norecoil"></div>
+    </div>
+
+    <div class="option">
+      <span class="label">Aim FOV</span>
+      <div class="toggle" id="fov"></div>
+    </div>
+
+    <div class="slider-container">
+      <label style="font-size:12px;">Sensibilidade Aimbot: <span id="val">85</span>%</label>
+      <input type="range" min="0" max="100" value="85" id="sens">
+    </div>
+
+    <div class="footer">
+      XIT FF • Anti-Blacklist • Use por sua conta e risco
+    </div>
+  </div>
+
+  <script>
+    const toggles = document.querySelectorAll('.toggle');
+
+    toggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('on');
+      });
+    });
+
+    const sens = document.getElementById('sens');
+    const val = document.getElementById('val');
+
+    sens.addEventListener('input', () => {
+      val.textContent = sens.value;
+    });
+
+    // Simulação de ativação
+    console.log("%cPainel XIT FF com Aimbot Full carregado!", "color: lime; font-size: 16px;");
+  </script>
+
+</body>
+</html>
